@@ -15,16 +15,18 @@ $('.grade9').onclick=e=>{const b=e.target.closest('.peca');b&&toca(TODAS[area][1
 $('.tres').innerHTML=EVENTO.map(([v,t,c,p],i)=>`<button class="tl v" data-v="${v}" data-n="${t}" data-c="${c}"><video data-src="m/${i?v+'-p':v}.mp4" poster="m/${p||v}.jpg" muted loop playsinline preload="none"></video><b>${t}</b><small>${c}</small></button>`).join('');
 $('.marcas .lista').innerHTML=`<p>${MARCAS.map(n=>`<span>${n}</span>`).join('')}</p>`;
 // visualizador: um só vídeo, que muda de lugar conforme a pessoa passa
-const D=$('.player'),P=$('.palco'),V=document.createElement('video');V.controls=true;V.playsInline=true;let lista=[],at=-1,nome='',foco;
-function toca(L,i,n){lista=L;nome=n||'';at=-1;foco=document.activeElement;$$('main video,#projeto video').forEach(v=>v.pause());
- P.innerHTML=L.map(([v,t,c])=>`<section><div class="q"><img src="m/${v}.jpg" alt="" loading="lazy"></div><p><b>${t}</b>${c?`<span>${c}</span>`:''}</p></section>`).join('');
- D.classList.toggle('um',L.length<2);D.showModal();document.documentElement.style.overflow='hidden';P.children[i].scrollIntoView({behavior:'instant'});ativa(i)}
+const D=$('.player'),P=$('.palco'),V=document.createElement('video');V.controls=true;V.playsInline=true;V.onloadedmetadata=()=>V.videoWidth&&V.parentNode?.style.setProperty('--r',V.videoWidth/V.videoHeight);let lista=[],at=-1,nome='',foco;
+function toca(L,i,n){lista=L;nome=n||'';at=-1;alvo=null;foco=document.activeElement;$$('main video,#projeto video').forEach(v=>v.pause());
+ P.innerHTML=L.map(([v,t,c])=>`<section><div class="q"><img src="m/${v}.jpg" alt=""></div><p><b>${t}</b>${c?`<span>${c}</span>`:''}</p></section>`).join('');
+ $$('.q img',P).forEach(m=>{const r=()=>m.naturalWidth&&m.parentNode.style.setProperty('--r',m.naturalWidth/m.naturalHeight);m.onload=r;r()});D.classList.toggle('um',L.length<2);D.showModal();document.documentElement.style.overflow='hidden';alt=P.clientHeight;P.children[i].scrollIntoView({behavior:'instant'});ativa(i)}
 function ativa(i){if(i===at||!lista[i])return;at=i;const [v,t,c]=lista[i];V.onerror=()=>{V.onerror=null;if(self.NUVEM?.[v]){V.src=`m/${v}-p.mp4`;V.play().catch(()=>{})}};V.src=self.NUVEM?.[v]||`m/${v}.mp4`;V.poster=`m/${v}.jpg`;V.setAttribute('aria-label',t);$('.q',P.children[i]).append(V);V.play().catch(()=>{});$('.tit').textContent=t;$('.cli').textContent=c||'';$('.cont').textContent=lista.length>1?`${nome?nome+', ':''}${i+1} de ${lista.length}`:'';$('.ant').disabled=!i;$('.prox').disabled=i===lista.length-1}
-let ps;P.addEventListener('scroll',()=>{clearTimeout(ps);ps=setTimeout(()=>D.open&&ativa(Math.round(P.scrollTop/P.clientHeight)),90)},{passive:true});
-const vai=d=>P.children[at+d]?.scrollIntoView({behavior:calmo?'instant':'smooth'});$('.ant').onclick=()=>vai(-1);$('.prox').onclick=()=>vai(1);
+let ps,alvo=null,alt=0;P.addEventListener('scroll',()=>{clearTimeout(ps);ps=setTimeout(()=>{if(!D.open||P.clientHeight!==alt)return;alvo=null;ativa(Math.round(P.scrollTop/P.clientHeight))},90)},{passive:true});
+// girou o aparelho ou mudou a janela: continua no mesmo vídeo
+new ResizeObserver(()=>{if(D.open&&at>=0&&P.clientHeight!==alt){clearTimeout(ps);alvo=null;P.scrollTo({top:P.children[at].offsetTop-P.children[0].offsetTop,behavior:'instant'})}alt=P.clientHeight}).observe(P);
+const vai=d=>{const n=Math.max(0,Math.min(lista.length-1,(alvo??at)+d));alvo=n;P.children[n]?.scrollIntoView({behavior:calmo?'instant':'smooth'})};$('.ant').onclick=()=>vai(-1);$('.prox').onclick=()=>vai(1);
 D.addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='PageDown'){e.preventDefault();vai(1)}if(e.key==='ArrowUp'||e.key==='PageUp'){e.preventDefault();vai(-1)}});
 $('.x',D).onclick=()=>D.close();D.onclick=e=>{if(e.target===D||e.target.tagName==='SECTION')D.close()};
-D.onclose=()=>{V.pause();V.removeAttribute('src');V.load();P.innerHTML='';document.documentElement.style.overflow='';foco?.focus({preventScroll:true});$$('main video,#projeto video').forEach(v=>{ve.unobserve(v);if(v.isConnected&&v.dataset.src)ve.observe(v)})};
+D.onclose=()=>{if(D.open)return;V.pause();V.removeAttribute('src');V.load();P.innerHTML='';document.documentElement.style.overflow='';foco?.focus({preventScroll:true});$$('main video,#projeto video').forEach(v=>{ve.unobserve(v);if(v.isConnected&&v.dataset.src)ve.observe(v)})};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;const g=b.closest('[data-g]'),L=(g?$$('[data-v]',g):[b]);toca(L.map(x=>[x.dataset.v,x.dataset.n,x.dataset.c]),L.indexOf(b))});
 // títulos que crescem ao entrar na tela
 function abre(){const h=innerHeight;$$('.z').forEach(t=>{const r=t.getBoundingClientRect();if(!r.height||r.bottom<-300||r.top>h+300)return;const d=Math.max(0,Math.min(1,(r.top+r.height/2-h*.5)/(h*.55)));t.style.setProperty('--z',calmo?1:(1-d*d).toFixed(3))})}
@@ -33,7 +35,7 @@ let q;addEventListener('scroll',()=>{q??=requestAnimationFrame(()=>{q=null;abre(
 const pag=$('#pagina'),pj=$('#projeto');let y0=0,titulo=document.title;
 function rota(){const id=location.hash.slice(1),p=PROJETOS[id];
  if(p){if(!pag.hidden)y0=scrollY;pag.hidden=true;pj.hidden=false;pj.className=id;document.body.classList.add('emprojeto');const n=PROJETOS[p.prox];
-  pj.innerHTML=`<a class="volta" href="#projetos">Voltar aos projetos</a>${p.html}<a class="seguinte ${p.prox}" href="#${p.prox}"><span>Próximo projeto</span><img src="m/logo-${p.prox}.webp" alt="${n.nome}"></a>`;olha(pj);pj.querySelectorAll('.gr').forEach(g=>{let n=0,u;[...g.children,0].forEach(e=>{if(!e||/c[346]/.test(e.className)){n%2&&u.classList.add('so');n=0}else{n++;u=e}})});const r=$('.revista',pj);r&&revista(r);document.title=`${p.nome}, Pedro Dantas`;scrollTo({top:0,behavior:'instant'})}
+  pj.innerHTML=`<a class="volta" href="#projetos">Voltar aos projetos</a>${p.html}${n?`<a class="seguinte ${p.prox}" href="#${p.prox}"><span>Próximo projeto</span><img src="m/logo-${p.prox}.webp" alt="${n.nome}"></a>`:`<a class="seguinte acabou" href="#projetos"><b>Voltar aos projetos</b></a>`}`;$(".acabou",pj)?.addEventListener("click",()=>y0=0);olha(pj);pj.querySelectorAll('.gr').forEach(g=>{let n=0,u;[...g.children,0].forEach(e=>{if(!e||/c[346]/.test(e.className)){n%2&&u.classList.add('so');n=0}else{n++;u=e}})});const r=$('.revista',pj);r&&revista(r);document.title=`${p.nome}, Pedro Dantas`;scrollTo({top:0,behavior:'instant'})}
  else if(pag.hidden){pj.hidden=true;pj.innerHTML='';pag.hidden=false;document.body.classList.remove('emprojeto');document.title=titulo;if((id==='projetos'&&y0)||!id)scrollTo({top:y0,behavior:'instant'});else document.getElementById(id)?.scrollIntoView({behavior:'instant'})}
  abre()}
 addEventListener('hashchange',rota);

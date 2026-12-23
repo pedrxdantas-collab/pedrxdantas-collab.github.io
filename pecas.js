@@ -68,8 +68,7 @@ const AREAS=[
  ["p180", "Espetáculo no Teatro UOL", "Chocolix"],
  ["p247", "Estande em feira", "Fire Box"],
  ["p185", "Trufão no palco", "Chocolix"],
- ["p528", "Estande corporativo em feira", "Vivary"],
- ["p258", "Cobertura na CCXP25", "Geekiosque"],
+ ["p528", "Estande da Álcool Ferreira na FCE 2026", "Vivary"],
  ["p181", "Chocolyne no palco", "Chocolix"],
  ["p295", "Evento de adoção de cães", "Lazy Park"],
  ["p182", "Chocomark no palco", "Chocolix"],
@@ -98,7 +97,6 @@ const AREAS=[
  ["p608", "Os três relógios mais vendidos", "Plashome"]]],
 ["Arquitetura e decoração",[
  ["p244", "Tour narrado por apartamento", "Fernanda Tironi"],
- ["p300", "Cortinas sob medida", "Liuh Decorações"],
  ["p101", "Quadro: da produção à parede", "Artshop"],
  ["p246", "Projeto de cozinha e área externa", "Fernanda Tironi"],
  ["p102", "Quadros: vidro e vidro orgânico", "Artshop"],
@@ -141,5 +139,5 @@ const AREAS=[
  ["p311", "Kit aparador para pets", "Luatek"],
  ["p107", "Depoimento de cliente com seu cão", "Aruna Estética Animal"]]]];
 const DESTAQUES=["p45", "p194", "p132", "p347", "p255", "p296", "p180", "p57", "p195", "p339", "p84", "p290", "p211", "p67", "p348", "p138", "p485", "p410", "p101", "p701"];
-const EVENTO=[["expo", "ExpoCannabis Brasil, 4ª edição", "Câmera"], ["p45", "Copa Alliance de jiu‑jitsu", "Alliance Mooca", "p45-e"], ["p255", "Estande na CCXP25", "Geekiosque", "p255-e"], ["p180", "Espetáculo no Teatro UOL", "Chocolix", "p180-e"], ["p247", "Estande em feira", "Fire Box"], ["p67", "Churrasco em evento", "Alto Fogo", "p67-e"], ["p258", "Cobertura na CCXP25", "Geekiosque"], ["p295", "Evento de adoção de cães", "Lazy Park"], ["p487", "Encontro de ioga e degustação", "Vanessa Simões"]];
-const MARCAS=["Podpah", "CCXP25", "Caju", "ExpoCannabis Brasil", "Turtle Wax", "Madhouse", "Velocity", "Alliance Mooca", "Diss Denim", "Rehab Academy", "Geekiosque", "KS Burguer"];
+const EVENTO=[["expo", "ExpoCannabis Brasil, 4ª edição", "Câmera"], ["p45", "Copa Alliance de jiu‑jitsu", "Alliance Mooca", "p45-e"], ["p255", "Estande na CCXP25", "Geekiosque", "p255-e"], ["p180", "Espetáculo no Teatro UOL", "Chocolix", "p180-e"], ["p247", "Estande em feira", "Fire Box"], ["p67", "Churrasco em evento", "Alto Fogo", "p67-e"], ["p528", "Estande da Álcool Ferreira na FCE 2026", "Vivary", "p528-e"], ["p295", "Evento de adoção de cães", "Lazy Park"], ["p487", "Encontro de ioga e degustação", "Vanessa Simões"]];
+const MARCAS=["Podpah", "CCXP25", "Caju", "OCB", "Sadhu", "ExpoCannabis Brasil", "Ademicon", "Velocity", "Madhouse", "Açaí Surf", "Alliance Mooca"];

@@ -47,4 +47,4 @@ function revista(R){const um=cel.matches,N=12,F=um?N:N/2;let k=0;const img=n=>`<
  let x;L.addEventListener('touchstart',e=>x=e.touches[0].clientX,{passive:true});L.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-x;if(Math.abs(d)>45)move(d<0?1:-1)},{passive:true});
  $('.am',R).onclick=()=>{const Z=$('.lupa');$('div',Z).innerHTML=vis().map(img).join('');Z.showModal()};pinta()}
 $('.lupa .x').onclick=()=>$('.lupa').close();
-mostra();olha(document);rota();{const d=document.getElementById(location.hash.slice(1));d&&!pag.hidden&&setTimeout(()=>d.scrollIntoView({behavior:"instant"}),60)}abre()}
+mostra();olha(document);rota();{const d=document.getElementById(location.hash.slice(1));if(d&&!pag.hidden){history.scrollRestoration='manual';let mexeu;['wheel','touchstart','keydown','pointerdown'].forEach(e=>addEventListener(e,()=>mexeu=1,{once:true,passive:true}));const ir=()=>mexeu||pag.hidden||d.scrollIntoView({behavior:'instant'});setTimeout(ir,60);document.fonts?.ready.then(ir);addEventListener('load',()=>{ir();setTimeout(ir,300);history.scrollRestoration='auto'})}}abre()}
